@@ -1,0 +1,110 @@
+house.py(це файл)
+class House:
+    def __init__(self, rent):
+        self.rent = rent
+
+job.py(це файл)
+class Job:
+    def __init__(self, salary):
+        self.salary = salary
+
+human.py(це файл)
+import logging
+
+
+class Human:
+    def __init__(self, name, money, house, job):
+        self.name = name
+        self.money = money
+        self.house = house
+        self.job = job
+
+    def work(self):
+        self.money += self.job.salary
+
+        logging.info(
+            f"{self.name} заробив {self.job.salary} грн. Баланс: {self.money}"
+        )
+
+    def pay_rent(self):
+        if self.money >= self.house.rent:
+            self.money -= self.house.rent
+
+            logging.info(
+                f"{self.name} сплатив оренду {self.house.rent} грн. Баланс: {self.money}"
+            )
+        else:
+            logging.warning(
+                f"{self.name} не має грошей для оплати оренди"
+            )
+
+main.py(це файл)
+import logging
+
+from house import House
+from job import Job
+from human import Human
+
+
+logging.basicConfig(
+    filename="faint_life.log",
+    level=logging.INFO,
+    format="%(asctime)s - %(levelname)s - %(message)s"
+)
+
+
+def main():
+    try:
+        house = House(300)
+        job = Job(500)
+
+        person = Human(
+            "Іван",
+            200,
+            house,
+            job
+        )
+
+        print("Початковий баланс:", person.money)
+
+        person.work()
+        person.pay_rent()
+
+        print("Кінцевий баланс:", person.money)
+
+    except Exception as error:
+        print("Помилка:", error)
+        logging.error(error)
+
+
+if __name__ == "__main__":
+    main()
+
+test_life.py(це файл)
+import unittest
+
+from house import House
+from job import Job
+from human import Human
+
+
+class TestLife(unittest.TestCase):
+
+    def test_work(self):
+        house = House(300)
+        job = Job(500)
+
+        person = Human(
+            "Test",
+            100,
+            house,
+            job
+        )
+
+        person.work()
+
+        self.assertEqual(person.money, 600)
+
+
+if __name__ == "__main__":
+    unittest.main()
